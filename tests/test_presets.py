@@ -15,6 +15,8 @@ from thumbnail_skill.model import MAX_CANVAS, MIN_CANVAS, PLATFORM_PRESETS, chec
 from thumbnail_skill.security import PathPolicy
 from thumbnail_skill.skill import run_tool
 
+from .fixtures.generate import build_video
+
 PRESETS = sorted(PLATFORM_PRESETS)
 
 
@@ -202,7 +204,8 @@ def test_extract_frame_checks_the_preset(media, workspace, ffmpeg_skill_dir, has
     if "video" not in media or not has_ffmpeg:
         pytest.skip("ffmpeg not available to build the video fixture")
     policy = PathPolicy(str(workspace))
-    src = {"path": str(media["video"]), "timestamp": 0.5}
+    # 1280x720: ffmpeg-skill look no longer enlarges a frame, so the shared 320x180 fixture stays under youtube's 640 px minimum
+    src = {"path": str(build_video(workspace, name="hd.mp4", source="testsrc2=size=1280x720:rate=10")), "timestamp": 0.5}
     ok = run_tool("thumbnail/extract_frame", {"source": src, "output": {"path": str(workspace / "f.jpg"), "format": "jpeg", "preset": "youtube"}}, policy, ffmpeg_skill_dir)
     assert ok["ok"] is True, ok
     assert ok["preset"]["name"] == "youtube"   # a 16:9 source frame fits the 16:9 preset
