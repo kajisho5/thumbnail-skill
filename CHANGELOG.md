@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.0.1 (2026-12-22)
+
+## What's Changed
+
+## 🧰 Maintenance
+
+* ci: a contract:breaking pull request on 1.x needs the major label (Velisa ADR-031 section 5) (#41) @kajisho5, @claude
+* ci: release gate leaves contract:* labels out of the count (#40) @kajisho5, @claude
+
+## Other changes
+
+* test: extract_frame's preset check reads a 1280x720 source (#42) @kajisho5, @claude
+
+**Full Changelog**: https://github.com/kajisho5/thumbnail-skill/compare/v1.0.0...v1.0.1
+
+
 ## v1.0.0 (2026-11-20)
 
 ## What's Changed
